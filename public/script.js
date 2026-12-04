@@ -3,118 +3,212 @@ let selectedSubject = "";
 
 function selectSubject(subject) {
   selectedSubject = subject;
-
   document.getElementById("subject").textContent = subject;
-
-  // Limpar resultados anteriores
   document.getElementById("result").textContent = "";
+}
+
+function showResult(title, content) {
+  const result = document.getElementById("result");
+  result.textContent = title + "\n\n" + content;
+}
+
+function normalizeMath(expression) {
+  return expression
+    .replace(/[×·]/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/,/g, ".")
+    .replace(/\s+/g, "")
+    .replace(/(\d)([a-zA-Z])/g, "$1*$2")
+    .replace(/([a-zA-Z])(\d)/g, "$1*$2");
+}
+
+function solveMath(problem) {
+  const expression = normalizeMath(problem);
+
+  if (!expression) {
+    throw new Error("Escreve uma expressão matemática.");
+  }
+
+  if (!/^[0-9a-zA-Z+\-*/^().=]+$/.test(expression)) {
+    throw new Error("A expressão contém caracteres não suportados.");
+  }
+
+  if (expression.includes("=")) {
+    const variables = expression.match(/[a-zA-Z]/g) || [];
+    const variable = [...new Set(variables)][0] || "x";
+
+    if (variables.some(v => v !== variable)) {
+      throw new Error("Por enquanto, resolve equações com uma variável.");
+    }
+
+    const solution = nerdamer.solve(expression, variable).toString();
+
+    return [
+      "Tipo: Equação",
+      "Equação: " + expression,
+      "Variável: " + variable,
+      "Resultado: " + (solution || "Não foi encontrada uma solução.")
+    ].join("\n");
+  }
+
+  const answer = math.evaluate(expression);
+
+  return [
+    "Tipo: Expressão matemática",
+    "Expressão: " + expression,
+    "Cálculo: " + expression + " = " + answer,
+    "Resposta final: " + answer
+  ].join("\n");
+}
+
+function solvePhysics(problem) {
+  const text = problem.toLowerCase();
+
+  const numbers = text.match(/-?\d+(?:[.,]\d+)?/g);
+
+  if (!numbers || numbers.length < 2) {
+    throw new Error("Indica pelo menos dois valores numéricos e os respetivos dados.");
+  }
+
+  const values = numbers.map(Number);
+
+  if (text.includes("velocidade") || text.includes("distância") || text.includes("distancia")) {
+    const distance = values[0];
+    const time = values[1];
+
+    if (time === 0) {
+      throw new Error("O tempo não pode ser zero.");
+    }
+
+    const velocity = distance / time;
+
+    return [
+      "Tema: Velocidade média",
+      "Fórmula: v = d / t",
+      "Distância: " + distance,
+      "Tempo: " + time,
+      "Cálculo: " + distance + " / " + time,
+      "Resposta: " + velocity
+    ].join("\n");
+  }
+
+  throw new Error("Ainda estamos a desenvolver este módulo. Experimenta um exercício sobre velocidade média.");
+}
+
+function solveChemistry(problem) {
+  const text = problem.replace(/\s+/g, "");
+
+  if (!/^[A-Za-z0-9()+\-=>]+$/.test(text)) {
+    throw new Error("Verifica a escrita da equação química.");
+  }
+
+  if (!text.includes("->") && !text.includes("=>")) {
+    throw new Error("Escreve uma equação química com os reagentes e produtos separados por ->.");
+  }
+
+  const equation = text.replace("=>", "->");
+
+  // O balanceamento completo será implementado no próximo módulo.
+  throw new Error(
+    "A equação foi recebida: " + equation +
+    "\nO motor de balanceamento químico será adicionado na próxima atualização."
+  );
+}
+
+async function recognizeImage(file) {
+  if (!window.Tesseract) {
+    throw new Error("O reconhecimento de imagens não foi carregado.");
+  }
+
+  const result = await Tesseract.recognize(
+    file,
+    "por+eng",
+    {
+      logger: message => {
+        if (message.status === "recognizing text") {
+          document.getElementById("result").textContent =
+            "A ler fotografia: " +
+            Math.round(message.progress * 100) + "%";
+        }
+      }
+    }
+  );
+
+  return result.data.text.trim();
 }
 
 async function solveProblem() {
   const problem = document.getElementById("problem").value.trim();
   const imageFile = document.getElementById("imageInput").files[0];
-
   const result = document.getElementById("result");
   const button = document.querySelector(".solve");
 
-  // Verificar disciplina
   if (!selectedSubject) {
-    result.textContent = "⚠️ Escolhe primeiro uma disciplina.";
+    result.textContent = "Escolhe uma disciplina.";
     return;
   }
 
-  // Verificar exercício
   if (!problem && !imageFile) {
-    result.textContent = "⚠️ Escreve ou carrega uma fotografia do exercício.";
+    result.textContent = "Escreve ou carrega um exercício.";
     return;
   }
 
-  // Verificar tamanho da imagem
   if (imageFile && imageFile.size > 5 * 1024 * 1024) {
-    result.textContent = "⚠️ A imagem deve ter no máximo 5 MB.";
+    result.textContent = "A imagem deve ter no máximo 5 MB.";
     return;
   }
 
-  // Verificar formato da imagem
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  if (imageFile && !allowedTypes.includes(imageFile.type)) {
-    result.textContent = "⚠️ Formato não suportado. Utiliza JPG, PNG ou WEBP.";
+  if (imageFile && !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
+    result.textContent = "Formato não suportado. Usa JPG, PNG ou WEBP.";
     return;
   }
 
   button.disabled = true;
-  button.textContent = "A resolver...";
-  result.textContent = "🧠 Scientia AI está a analisar o teu exercício...";
+  button.textContent = "A analisar...";
 
   try {
-    let image = null;
+    let exercise = problem;
 
-    // Converter imagem para Base64
     if (imageFile) {
-      image = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
+      const recognizedText = await recognizeImage(imageFile);
 
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(
-          new Error("Não foi possível ler a imagem.")
-        );
+      if (!recognizedText) {
+        throw new Error("Não consegui reconhecer o texto da fotografia.");
+      }
 
-        reader.readAsDataURL(imageFile);
-      });
+      exercise = problem
+        ? problem + "\n\nTexto reconhecido na fotografia:\n" + recognizedText
+        : recognizedText;
     }
 
-    // Enviar exercício para o servidor Render
-    const response = await fetch("/api/solve", {
-      method: "POST",
+    let answer;
 
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        subject: selectedSubject,
-        problem: problem,
-        image: image
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || "Não foi possível resolver o exercício."
-      );
+    if (selectedSubject === "Matemática") {
+      answer = solveMath(exercise);
+    } else if (selectedSubject === "Física") {
+      answer = solvePhysics(exercise);
+    } else if (selectedSubject === "Química") {
+      answer = solveChemistry(exercise);
+    } else {
+      throw new Error("Disciplina não reconhecida.");
     }
 
-    // Apresentar resposta
-    result.textContent = data.answer;
+    showResult("SCIENTIA AI — RESOLUÇÃO", answer);
 
   } catch (error) {
-    console.error("Scientia AI:", error);
-
-    result.textContent =
-      "❌ " + (
-        error.message ||
-        "Erro de ligação. Verifica a tua internet e tenta novamente."
-      );
-
+    showResult("Não foi possível resolver", error.message);
   } finally {
     button.disabled = false;
     button.textContent = "Resolver exercício →";
   }
 }
 
-// Mostrar o nome da fotografia selecionada
 document.getElementById("imageInput").addEventListener("change", function () {
-  const result = document.getElementById("result");
   const file = this.files[0];
 
   if (file) {
-    result.textContent = "📷 Fotografia selecionada: " + file.name;
+    document.getElementById("result").textContent =
+      "Fotografia selecionada: " + file.name;
   }
 });
