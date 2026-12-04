@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientia AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Scientia <span>AI</span></h1>
+    <p>O teu assistente inteligente de ciências.</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Resolve qualquer exercício.</h2>
+      <p>Matemática, Física e Química explicadas passo a passo.</p>
+    </section>
+
+    <section class="subjects">
+      <button onclick="selectSubject('Matemática')">📐 Matemática</button>
+      <button onclick="selectSubject('Física')">⚛️ Física</button>
+      <button onclick="selectSubject('Química')">🧪 Química</button>
+    </section>
+
+    <section class="calculator">
+      <h3 id="subject">Escolhe uma disciplina</h3>
+
+      <textarea id="problem"
+        placeholder="Escreve aqui o teu exercício..."></textarea>
+
+      <label for="imageInput" class="upload">
+        📷 Carregar fotografia do exercício
+      </label>
+      <input type="file" id="imageInput" accept="image/*">
+
+      <button class="solve" onclick="solveProblem()">
+        Resolver exercício →
+      </button>
+
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Scientia AI — Aprende sem limites.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
