@@ -1,1 +1,129 @@
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: #111c2e;
+}
+
+header h1 {
+  font-size: 30px;
+}
+
+header span {
+  color: #21d69a;
+}
+
+header p, .hero p {
+  color: #aab7c8;
+  margin-top: 10px;
+}
+
+main {
+  width: 90%;
+  max-width: 650px;
+  margin: 45px auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.subjects {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-weight: bold;
+}
+
+.subjects button {
+  flex: 1;
+  background: #1c2b40;
+  color: white;
+}
+
+.subjects button:focus {
+  background: #167c5b;
+}
+
+.calculator {
+  background: #142136;
+  padding: 22px;
+  border-radius: 16px;
+}
+
+.calculator h3 {
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #33445c;
+  background: #0b1120;
+  color: white;
+  resize: vertical;
+  font-size: 16px;
+}
+
+.upload {
+  display: block;
+  margin: 18px 0;
+  padding: 15px;
+  text-align: center;
+  border: 1px dashed #21d69a;
+  border-radius: 10px;
+  color: #21d69a;
+  cursor: pointer;
+}
+
+#imageInput {
+  display: none;
+}
+
+.solve {
+  width: 100%;
+  background: #18b981;
+  color: #061b15;
+  font-size: 16px;
+}
+
+#result {
+  margin-top: 20px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8c9aad;
+}
+
