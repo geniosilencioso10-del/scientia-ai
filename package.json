@@ -1,15 +1,20 @@
 
 {
   "name": "scientia-ai",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Assistente inteligente de Matemática, Física e Química",
+  "description": "Sistema inteligente de resolução de Matemática, Física e Química",
   "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0"
+    "express-rate-limit": "^7.5.0",
+    "mathjs": "^14.0.1",
+    "nerdamer": "^1.1.13"
   }
 }
