@@ -4,9 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Scientia AI - Assistente inteligente para resolver exercícios de matemática, física e química.">
+
   <title>Scientia AI</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <header>
@@ -15,51 +21,69 @@
   </header>
 
   <main>
+
     <section class="hero">
       <h2>Resolve qualquer exercício.</h2>
       <p>Matemática, Física e Química explicadas passo a passo.</p>
     </section>
 
     <section class="subjects">
-      <button onclick="selectSubject('Matemática')">📐 Matemática</button>
-      <button onclick="selectSubject('Física')">⚛️ Física</button>
-      <button onclick="selectSubject('Química')">🧪 Química</button>
+      <button onclick="selectSubject('Matemática')">
+        📐 Matemática
+      </button>
+
+      <button onclick="selectSubject('Física')">
+        ⚛️ Física
+      </button>
+
+      <button onclick="selectSubject('Química')">
+        🧪 Química
+      </button>
     </section>
 
     <section class="calculator">
+
       <h3 id="subject">Escolhe uma disciplina</h3>
 
-      <textarea id="problem"
-        placeholder="Escreve aqui o teu exercício..."></textarea>
+      <textarea
+        id="problem"
+        placeholder="Escreve aqui o teu exercício..."
+      ></textarea>
 
       <label for="imageInput" class="upload">
         📷 Carregar fotografia do exercício
       </label>
-      <input type="file" id="imageInput" accept="image/*">
+
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
 
       <button class="solve" onclick="solveProblem()">
         Resolver exercício →
       </button>
 
-      <div id="result"></div>
+      <div id="result" aria-live="polite"></div>
+
     </section>
+
   </main>
 
   <footer>
     <p>© 2026 Scientia AI — Aprende sem limites.</p>
   </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+  <!-- Bibliotecas matemáticas -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+
+  <!-- Reconhecimento de fotografias -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
+  <!-- Motor principal -->
   <script src="script.js"></script>
+
 </body>
 </html>
