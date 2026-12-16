@@ -1,0 +1,35 @@
+const chemistry = require("./chemistry-engine.js");
+
+console.log("===== SCIENTIA AI =====");
+console.log("TESTES DO MOTOR DE QUÍMICA\n");
+
+// Teste 1: Fórmula química
+console.log("1. Fórmula H2O:");
+console.log(chemistry.parseFormula("H2O"));
+
+// Teste 2: Massa molar
+console.log("\n2. Massa molar da água:");
+console.log(chemistry.calculateMolarMass("H2O"));
+
+// Teste 3: Quantidade de mols
+console.log("\n3. Mols em 36 g de água:");
+console.log(chemistry.calculateMoles(36, "H2O"));
+
+// Teste 4: Balanceamento
+console.log("\n4. Balanceamento:");
+console.log(
+  chemistry.balanceEquation("H2 + O2 -> H2O")
+);
+
+// Teste 5: Estequiometria
+console.log("\n5. Estequiometria:");
+console.log(
+  chemistry.calculateStoichiometry({
+    equation: "H2 + O2 -> H2O",
+    givenFormula: "H2",
+    targetFormula: "H2O",
+    givenMoles: 4
+  })
+);
+
+console.log("\n===== TESTES CONCLUÍDOS =====");
